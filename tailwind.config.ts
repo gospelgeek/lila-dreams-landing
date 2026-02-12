@@ -57,6 +57,18 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        quince: {
+          sky: "hsl(var(--quince-sky))",
+          indigo: "hsl(var(--quince-indigo))",
+          rose: "hsl(var(--quince-rose))",
+          gold: "hsl(var(--quince-gold))",
+          cream: "hsl(var(--quince-cream))",
+        },
+      },
+      fontFamily: {
+        script: ['"Great Vibes"', 'cursive'],
+        elegant: ['"Cormorant Garamond"', 'serif'],
+        body: ['"Montserrat"', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
