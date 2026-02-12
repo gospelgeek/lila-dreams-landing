@@ -4,10 +4,12 @@ import Countdown from "@/components/Countdown";
 import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import FloatingFlowers from "@/components/FloatingFlowers";
 
 const Index = () => {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen relative">
+      <FloatingFlowers />
       <HeroSection />
       <ScrollReveal>
         <ParentsWords />
