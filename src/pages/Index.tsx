@@ -5,11 +5,12 @@ import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import FloatingFlowers from "@/components/FloatingFlowers";
-
+import FloatingRSVPButton from "@/components/FloatingRSVPButton";
 const Index = () => {
   return (
     <main className="min-h-screen relative">
       <FloatingFlowers />
+      <FloatingRSVPButton />
       <HeroSection />
       <ScrollReveal>
         <ParentsWords />
