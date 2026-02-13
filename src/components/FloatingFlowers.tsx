@@ -17,7 +17,7 @@ const FloatingFlowers = () => {
       <motion.img
         src={flowersTopRight}
         alt=""
-        className="absolute -top-4 -right-4 w-40 md:w-64 opacity-70"
+        className="absolute -top-4 -right-4 w-40 md:w-64 opacity-70 mix-blend-multiply"
         style={{ y: y1, rotate: rotate1 }}
       />
 
@@ -25,7 +25,7 @@ const FloatingFlowers = () => {
       <motion.img
         src={flowersBottomLeft}
         alt=""
-        className="absolute -bottom-4 -left-4 w-40 md:w-64 opacity-70"
+        className="absolute -bottom-4 -left-4 w-40 md:w-64 opacity-70 mix-blend-multiply"
         style={{ y: y2, rotate: rotate2 }}
       />
 
@@ -33,7 +33,7 @@ const FloatingFlowers = () => {
       <motion.img
         src={flowersSideLeft}
         alt=""
-        className="absolute top-1/4 -left-8 w-24 md:w-36 opacity-40 hidden md:block"
+        className="absolute top-1/4 -left-8 w-24 md:w-36 opacity-40 hidden md:block mix-blend-multiply"
         style={{ y: y3 }}
       />
 
@@ -41,7 +41,7 @@ const FloatingFlowers = () => {
       <motion.img
         src={flowersSideLeft}
         alt=""
-        className="absolute top-1/2 -right-8 w-24 md:w-36 opacity-40 hidden md:block scale-x-[-1]"
+        className="absolute top-1/2 -right-8 w-24 md:w-36 opacity-40 hidden md:block scale-x-[-1] mix-blend-multiply"
         style={{ y: y1 }}
       />
     </div>
