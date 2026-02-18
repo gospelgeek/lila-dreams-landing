@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 // ✏️ Cambia esta fecha al día de tu evento
-const EVENT_DATE = new Date("2025-11-15T18:00:00");
+const EVENT_DATE = new Date("2026-03-21T19:30:00");
 
 interface TimeLeft {
   days: number;
