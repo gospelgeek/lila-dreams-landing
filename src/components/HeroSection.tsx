@@ -3,7 +3,7 @@ import melanyPhoto from "@/assets/melany-rostro.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-quince-sky via-secondary to-quince-indigo">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-quince-sky via-quince-indigo to-primary">
       {/* Decorative floating elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-3 h-3 rounded-full bg-quince-gold opacity-60 animate-pulse" />
