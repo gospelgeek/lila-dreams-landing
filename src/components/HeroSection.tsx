@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import melanyPhoto from "@/assets/melany-rostro.png";
 
 const HeroSection = () => {
   return (
@@ -16,7 +17,7 @@ const HeroSection = () => {
         <div className="relative mb-8">
           <div className="w-56 h-56 md:w-72 md:h-72 rounded-full border-4 border-quince-gold/40 overflow-hidden shadow-2xl">
             <img
-              src="/placeholder.svg"
+              src={melanyPhoto}
               alt="Foto de la quinceañera"
               className="w-full h-full object-cover"
             />
