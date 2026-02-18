@@ -46,10 +46,10 @@ const HeroSection = () => {
 
         {/* Event details */}
         <p className="font-elegant text-xl md:text-2xl text-foreground/80 italic mb-2">
-          Sábado 15 de Noviembre, 2025
+          Sábado 21 de Marzo, 2026
         </p>
         <p className="text-muted-foreground font-body text-sm md:text-base tracking-wide">
-          Salón de Eventos "La Rosa" · Ciudad de México
+          Salón de Eventos Casa Dival · Barrio Colseguros
         </p>
       </div>
 

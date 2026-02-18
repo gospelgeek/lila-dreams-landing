@@ -9,29 +9,40 @@ const Footer = () => {
         </h2>
 
         <div className="flex flex-col md:flex-row justify-center gap-6 md:gap-12 mb-10">
-          <div className="flex items-center justify-center gap-2 text-muted-foreground">
+          <div className="flex flex-col items-center gap-1 text-muted-foreground">
             <MapPin className="w-5 h-5 text-quince-rose" />
-            <span className="font-body text-sm">
-              Salón "La Rosa", Av. Reforma 123, CDMX
+            <span className="font-body text-sm font-medium text-foreground">
+              Salón de Eventos Casa Dival
+            </span>
+            <span className="font-body text-xs text-muted-foreground">
+              Diagonal 23 Autopista Sur # T9 - 12, Barrio Colseguros
             </span>
           </div>
-          <div className="flex items-center justify-center gap-2 text-muted-foreground">
+          <div className="flex flex-col items-center gap-1 text-muted-foreground">
             <Clock className="w-5 h-5 text-quince-rose" />
-            <span className="font-body text-sm">6:00 PM</span>
+            <span className="font-body text-sm font-medium text-foreground">Sábado 21 de Marzo, 2026</span>
+            <span className="font-body text-xs text-muted-foreground">7:30 P.M.</span>
           </div>
         </div>
 
-        {/* Google Maps embed placeholder */}
-        <div className="rounded-xl overflow-hidden border border-border shadow-md mb-10 aspect-video max-w-2xl mx-auto bg-muted flex items-center justify-center">
-          <p className="text-muted-foreground text-sm font-body">
-            📍 Aquí puedes insertar un mapa de Google Maps
-          </p>
+        {/* Google Maps embed */}
+        <div className="rounded-xl overflow-hidden border border-border shadow-md mb-10 aspect-video max-w-2xl mx-auto">
+          <iframe
+            src="https://maps.google.com/maps?q=Diagonal+23+Autopista+Sur+%23+T9+-+12+Barrio+Colseguros&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Ubicación Casa Dival"
+          />
         </div>
 
         <div className="flex items-center justify-center gap-2 text-muted-foreground text-xs">
           <span>Hecho con</span>
           <Heart className="w-3 h-3 text-quince-rose" fill="currentColor" />
-          <span>para Valentina</span>
+          <span>para Melany</span>
         </div>
       </div>
     </footer>
@@ -39,3 +50,4 @@ const Footer = () => {
 };
 
 export default Footer;
+
