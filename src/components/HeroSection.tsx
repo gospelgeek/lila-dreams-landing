@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import melanyPhoto from "@/assets/melany-rostro.png";
 
 const HeroSection = () => {
   return (
