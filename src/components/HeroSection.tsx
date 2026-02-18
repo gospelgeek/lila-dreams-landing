@@ -30,9 +30,12 @@ const HeroSection = () => {
         <p className="text-muted-foreground font-elegant text-lg md:text-xl tracking-widest uppercase mb-2">
           Mis XV Años
         </p>
-        <h1 className="font-script text-6xl md:text-8xl lg:text-9xl text-foreground mb-4 leading-tight">
-          Valentina
+        <h1 className="font-script text-6xl md:text-8xl lg:text-9xl text-foreground leading-tight">
+          Melany Vanessa
         </h1>
+        <p className="font-elegant text-base md:text-lg text-foreground/60 tracking-widest mb-4">
+          Llanos Bocanegra
+        </p>
 
         {/* Decorative divider */}
         <div className="flex items-center gap-3 mb-6">
