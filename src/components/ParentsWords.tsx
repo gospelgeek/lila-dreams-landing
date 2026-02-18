@@ -9,7 +9,7 @@ const ParentsWords = () => {
             Con todo nuestro amor
           </p>
           <h2 className="font-script text-4xl md:text-6xl text-foreground">
-            Palabras de los Padres
+            Palabras de la Madre
           </h2>
         </div>
 
@@ -22,17 +22,21 @@ const ParentsWords = () => {
             <Heart className="w-8 h-8 text-quince-rose opacity-60" fill="currentColor" />
           </div>
 
-          <blockquote className="font-elegant text-lg md:text-xl text-foreground/85 leading-relaxed text-center italic">
-            "Hija querida, desde el momento en que llegaste a nuestras vidas, 
-            cada día ha sido una bendición. Hoy celebramos no solo tus quince años, 
-            sino la mujer maravillosa en la que te estás convirtiendo. 
-            Que este nuevo capítulo esté lleno de sueños cumplidos, 
-            risas interminables y todo el amor que mereces. 
-            Te amamos con todo el corazón."
+          <blockquote className="font-elegant text-lg md:text-xl text-foreground/85 leading-relaxed text-left italic space-y-4">
+            <p>Mi niña hermosa,</p>
+            <p>
+              Hoy celebramos 15 años de tu vida, 15 años desde que llegaste a este mundo para llenar mis días de amor, de luz y de esperanza. Desde el primer momento en que te vi, supe que mi corazón ya no me pertenecía solo a mí… te pertenecía a ti.
+            </p>
+            <p>
+              Verte crecer ha sido el regalo más grande de mi vida. He visto cómo te conviertes en una joven fuerte, noble, inteligente y con un corazón tan bonito como tu sonrisa. Me siento orgullosa de la persona que eres y de todo lo que aún vas a lograr.
+            </p>
+            <p>
+              Quiero que nunca olvides lo valiosa que eres, que mereces amor, respeto y sueños grandes. Confía siempre en ti, en tu voz y en tu capacidad de alcanzar lo que te propongas. Yo estaré a tu lado en cada paso, en cada risa y en cada lágrima.
+            </p>
           </blockquote>
 
-          <p className="text-center mt-8 font-body text-muted-foreground tracking-wide text-sm">
-            — Con amor, Mamá y Papá
+          <p className="text-right mt-8 font-body text-muted-foreground tracking-wide text-sm">
+            — Con amor, Mamá
           </p>
         </div>
       </div>
