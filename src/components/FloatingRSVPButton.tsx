@@ -4,7 +4,9 @@ import { Heart } from "lucide-react";
 const FloatingRSVPButton = () => {
   return (
     <motion.a
-      href="#confirmar"
+      href="https://forms.gle/Pf92u9yar9yRHPA37"
+      target="_blank"
+      rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 2, type: "spring", stiffness: 200 }}
