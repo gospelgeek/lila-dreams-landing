@@ -7,7 +7,8 @@ import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 import gallery5 from "@/assets/gallery-5.jpg";
 import gallery6 from "@/assets/gallery-6.jpg";
-import gallery7 from "@/assets/gallery-7.jpg";
+import gallery8 from "@/assets/gallery-8.jpg";
+import gallery9 from "@/assets/gallery-9.jpg";
 
 const photos = [
   { id: 1, src: gallery1, alt: "Melany bebé" },
@@ -16,7 +17,8 @@ const photos = [
   { id: 4, src: gallery4, alt: "Melany pequeña sonriendo" },
   { id: 5, src: gallery5, alt: "Melany con sombrero" },
   { id: 6, src: gallery6, alt: "Melany elegante" },
-  { id: 7, src: gallery7, alt: "Melany noche de estrellas" },
+  { id: 7, src: gallery8, alt: "Melany con lentes" },
+  { id: 8, src: gallery9, alt: "Melany en vestido lila" },
 ];
 
 const Gallery = () => {
