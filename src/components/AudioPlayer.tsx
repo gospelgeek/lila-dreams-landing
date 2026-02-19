@@ -1,68 +1,30 @@
-import { useEffect, useRef, useState } from "react";
-import { Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { useRef, useState, useCallback, useImperativeHandle, forwardRef } from "react";
+import { Play, Pause } from "lucide-react";
 import { motion } from "framer-motion";
 
-const AudioPlayer = () => {
+export interface AudioPlayerHandle {
+  start: () => void;
+}
+
+const AudioPlayer = forwardRef<AudioPlayerHandle>((_, ref) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true); // Start muted so autoplay is allowed
 
-  useEffect(() => {
+  const start = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
-    audio.loop = true;
-    audio.volume = 1;
-    audio.muted = true; // Muted autoplay is allowed by all browsers
-
-    // Play immediately (muted) — this works universally
-    audio.play()
-      .then(() => {
-        setPlaying(true);
-      })
-      .catch(() => {
-        // In the unlikely case even muted play fails, wait for interaction
-        const unlock = () => {
-          audio.play().then(() => setPlaying(true)).catch(() => {});
-          document.removeEventListener("touchstart", unlock);
-          document.removeEventListener("click", unlock);
-        };
-        document.addEventListener("touchstart", unlock, { passive: true });
-        document.addEventListener("click", unlock);
-      });
-
-    // Unmute on first user interaction (scroll, tap, click anywhere)
-    const unmuteOnInteraction = () => {
-      if (audio.muted) {
-        audio.muted = false;
-        setMuted(false);
-      }
-    };
-
-    document.addEventListener("touchstart", unmuteOnInteraction, { once: true, passive: true });
-    document.addEventListener("click", unmuteOnInteraction, { once: true });
-    document.addEventListener("scroll", unmuteOnInteraction, { once: true, passive: true });
-    document.addEventListener("keydown", unmuteOnInteraction, { once: true });
-
-    return () => {
-      document.removeEventListener("touchstart", unmuteOnInteraction);
-      document.removeEventListener("click", unmuteOnInteraction);
-      document.removeEventListener("scroll", unmuteOnInteraction);
-      document.removeEventListener("keydown", unmuteOnInteraction);
-    };
+    audio.muted = false;
+    audio.play().then(() => setPlaying(true)).catch(() => {});
   }, []);
+
+  useImperativeHandle(ref, () => ({ start }), [start]);
 
   const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Also unmute when user explicitly interacts with the button
-    if (audio.muted) {
-      audio.muted = false;
-      setMuted(false);
-    }
-
     if (audio.paused) {
+      audio.muted = false;
       audio.play().then(() => setPlaying(true)).catch(() => {});
     } else {
       audio.pause();
@@ -77,7 +39,6 @@ const AudioPlayer = () => {
         src="/musica.mp3"
         loop
         preload="auto"
-        muted
         playsInline
       />
       <motion.button
@@ -89,27 +50,19 @@ const AudioPlayer = () => {
         style={{ background: "hsla(220,60%,30%,0.55)" }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        aria-label={playing ? (muted ? "Activar sonido" : "Pausar música") : "Reproducir música"}
-        title={playing ? (muted ? "Activar sonido" : "Pausar música") : "Reproducir música"}
+        aria-label={playing ? "Pausar música" : "Reproducir música"}
+        title={playing ? "Pausar música" : "Reproducir música"}
       >
-        {/* Pulsing ring while muted (hint to user) */}
-        {playing && muted && (
-          <motion.span
-            className="absolute inset-0 rounded-full border-2 border-white/60"
-            animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
-            transition={{ duration: 1, repeat: Infinity, ease: "easeOut" }}
-          />
-        )}
-        {playing && !muted ? (
+        {playing ? (
           <Pause className="w-4 h-4 text-white/80" />
-        ) : playing && muted ? (
-          <VolumeX className="w-4 h-4 text-white/80" />
         ) : (
           <Play className="w-4 h-4 text-white/80" />
         )}
       </motion.button>
     </>
   );
-};
+});
+
+AudioPlayer.displayName = "AudioPlayer";
 
 export default AudioPlayer;

@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import HeroSection from "@/components/HeroSection";
 import EnvelopeOverlay from "@/components/EnvelopeOverlay";
 import ParentsWords from "@/components/ParentsWords";
@@ -7,15 +8,17 @@ import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import FloatingFlowers from "@/components/FloatingFlowers";
 import FloatingRSVPButton from "@/components/FloatingRSVPButton";
-import AudioPlayer from "@/components/AudioPlayer";
+import AudioPlayer, { type AudioPlayerHandle } from "@/components/AudioPlayer";
 
 const Index = () => {
+  const audioRef = useRef<AudioPlayerHandle>(null);
+
   return (
     <main className="min-h-screen relative">
-      <EnvelopeOverlay />
+      <EnvelopeOverlay onOpen={() => audioRef.current?.start()} />
       <FloatingFlowers />
       <FloatingRSVPButton />
-      <AudioPlayer />
+      <AudioPlayer ref={audioRef} />
       <HeroSection />
       <ScrollReveal>
         <ParentsWords />
