@@ -4,17 +4,11 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
-import gallery4 from "@/assets/gallery-4.jpg";
-import gallery5 from "@/assets/gallery-5.jpg";
-import gallery6 from "@/assets/gallery-6.jpg";
 
 const photos = [
-  { id: 1, src: gallery1, alt: "Quinceañera" },
-  { id: 2, src: gallery2, alt: "Decoración" },
-  { id: 3, src: gallery3, alt: "Tiara" },
-  { id: 4, src: gallery4, alt: "Pastel" },
-  { id: 5, src: gallery5, alt: "Bouquet" },
-  { id: 6, src: gallery6, alt: "Salón" },
+  { id: 1, src: gallery1, alt: "Melany de pequeña" },
+  { id: 2, src: gallery2, alt: "Melany" },
+  { id: 3, src: gallery3, alt: "Melany noche de estrellas" },
 ];
 
 const Gallery = () => {
