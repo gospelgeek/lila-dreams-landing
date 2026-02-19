@@ -11,53 +11,53 @@ const AudioPlayer = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Try to play unmuted first
-    audio.muted = false;
+    audio.loop = true;
     audio.volume = 1;
 
-    const tryAutoplay = () => {
-      audio.play()
+    // Attempt 1: Unmuted autoplay (works on desktop/Android)
+    const unmutedPlay = audio.play();
+    if (unmutedPlay !== undefined) {
+      unmutedPlay
         .then(() => {
           setPlaying(true);
           setNeedsInteraction(false);
         })
         .catch(() => {
-          // Try muted autoplay as fallback
+          // Attempt 2: Muted autoplay (allowed by most browsers)
           audio.muted = true;
           audio.play()
             .then(() => {
+              // Unmute immediately after muted play succeeds
               audio.muted = false;
               setPlaying(true);
               setNeedsInteraction(false);
             })
             .catch(() => {
-              // Browser fully blocked autoplay — wait for user gesture
+              // iOS Safari: needs real user gesture — show pulsing hint
               setNeedsInteraction(true);
             });
         });
+    }
+
+    // Unlock on FIRST user gesture (touchstart fires before click on mobile)
+    // Using a synchronous handler so iOS allows play() inside it
+    const unlockAudio = () => {
+      if (!audio.paused) return;
+      audio.muted = false;
+      audio.play()
+        .then(() => {
+          setPlaying(true);
+          setNeedsInteraction(false);
+        })
+        .catch(() => {});
     };
 
-    tryAutoplay();
-
-    // Also unlock on first user interaction anywhere on the page
-    const unlockHandler = () => {
-      if (audio.paused) {
-        audio.muted = false;
-        audio.play()
-          .then(() => {
-            setPlaying(true);
-            setNeedsInteraction(false);
-          })
-          .catch(() => {});
-      }
-    };
-
-    document.addEventListener("click", unlockHandler, { once: true });
-    document.addEventListener("touchstart", unlockHandler, { once: true });
+    document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+    document.addEventListener("click", unlockAudio, { once: true });
 
     return () => {
-      document.removeEventListener("click", unlockHandler);
-      document.removeEventListener("touchstart", unlockHandler);
+      document.removeEventListener("touchstart", unlockAudio);
+      document.removeEventListener("click", unlockAudio);
     };
   }, []);
 
@@ -66,10 +66,12 @@ const AudioPlayer = () => {
     if (!audio) return;
     if (audio.paused) {
       audio.muted = false;
-      audio.play().then(() => {
-        setPlaying(true);
-        setNeedsInteraction(false);
-      }).catch(() => {});
+      audio.play()
+        .then(() => {
+          setPlaying(true);
+          setNeedsInteraction(false);
+        })
+        .catch(() => {});
     } else {
       audio.pause();
       setPlaying(false);
@@ -78,7 +80,13 @@ const AudioPlayer = () => {
 
   return (
     <>
-      <audio ref={audioRef} src="/musica.mp3" loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src="/musica.mp3"
+        loop
+        preload="auto"
+        playsInline
+      />
       <motion.button
         onClick={togglePlay}
         initial={{ opacity: 0, scale: 0 }}
@@ -95,8 +103,8 @@ const AudioPlayer = () => {
         {needsInteraction && (
           <motion.span
             className="absolute inset-0 rounded-full border-2 border-white/50"
-            animate={{ scale: [1, 1.5], opacity: [0.6, 0] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: "easeOut" }}
+            animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
+            transition={{ duration: 1, repeat: Infinity, ease: "easeOut" }}
           />
         )}
         {playing ? (
