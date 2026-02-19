@@ -97,7 +97,7 @@ const EnvelopeOverlay = () => {
             animate={{ opacity: opened ? 0 : 1, y: opened ? -20 : 0 }}
             transition={{ duration: 0.4 }}
           >
-            Invitación a mis XV años
+            Invitación a mis 15 años
           </motion.h1>
 
           {/* Sello centrado */}
