@@ -43,7 +43,7 @@ const Countdown = () => {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-background via-secondary/30 to-background">
+    <section className="py-20 md:py-28" style={{background: "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(218,65%,88%) 40%, hsl(225,70%,80%) 60%, hsl(var(--background)) 100%)"}}>
       <div className="container mx-auto px-4 text-center">
         <p className="text-quince-rose font-elegant text-lg tracking-widest uppercase mb-2">
           Faltan

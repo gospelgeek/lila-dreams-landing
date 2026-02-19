@@ -60,9 +60,12 @@ export default {
         quince: {
           sky: "hsl(var(--quince-sky))",
           indigo: "hsl(var(--quince-indigo))",
+          deep: "hsl(var(--quince-deep))",
           rose: "hsl(var(--quince-rose))",
           gold: "hsl(var(--quince-gold))",
           cream: "hsl(var(--quince-cream))",
+          "blue-soft": "hsl(var(--quince-blue-soft))",
+          "blue-mid": "hsl(var(--quince-blue-mid))",
         },
       },
       fontFamily: {

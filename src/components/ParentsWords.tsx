@@ -2,7 +2,7 @@ import { Heart } from "lucide-react";
 
 const ParentsWords = () => {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-20 md:py-28" style={{background: "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(215,70%,93%) 50%, hsl(var(--background)) 100%)"}}>
       <div className="container mx-auto px-4 max-w-3xl">
         <div className="text-center mb-10">
           <p className="text-quince-rose font-elegant text-lg tracking-widest uppercase mb-2">

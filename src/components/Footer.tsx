@@ -2,7 +2,7 @@ import { MapPin, Clock, Heart } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="py-16 bg-gradient-to-b from-background to-quince-sky/30">
+    <footer className="py-16" style={{background: "linear-gradient(180deg, hsl(var(--background)) 0%, hsl(218,70%,82%) 50%, hsl(225,75%,70%) 100%)"}}>
       <div className="container mx-auto px-4 max-w-3xl text-center">
         <h2 className="font-script text-3xl md:text-5xl text-foreground mb-8">
           ¡Te esperamos!
