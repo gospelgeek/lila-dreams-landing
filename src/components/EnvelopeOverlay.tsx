@@ -3,13 +3,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import textura from "@/assets/textura-sobre.jpg";
 import selloImg from "@/assets/sello-v.png";
 
-const EnvelopeOverlay = () => {
+interface EnvelopeOverlayProps {
+  onOpen?: () => void;
+}
+
+const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
   const [opened, setOpened] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   const handleOpen = () => {
     if (opened) return;
     setOpened(true);
+    onOpen?.();
     setTimeout(() => setDismissed(true), 1600);
   };
 
@@ -25,16 +30,6 @@ const EnvelopeOverlay = () => {
     backgroundPosition: "center",
   };
 
-  const baseStyle: React.CSSProperties = {
-    position: "absolute",
-    inset: 0,
-    width: "100%",
-    height: "100%",
-    backgroundImage: `url(${textura})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  };
-
   const seamColor = "rgba(255,255,255,0.18)";
 
   return (
@@ -45,15 +40,11 @@ const EnvelopeOverlay = () => {
           style={{ width: "100vw", height: "100vh" }}
           onClick={handleOpen}
         >
-          {/* Base envelope background */}
-          <div style={baseStyle} />
-
           {/* Top flap */}
           <motion.div
             style={{
               ...flapStyle,
               clipPath: "polygon(0% 0%, 100% 0%, 50% 55%)",
-              borderBottom: `1px solid ${seamColor}`,
             }}
             animate={opened ? { y: "-100vh" } : { y: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
@@ -112,7 +103,7 @@ const EnvelopeOverlay = () => {
             Invitación a mis 15 años
           </motion.h1>
 
-          {/* Sello centrado — subido un poco */}
+          {/* Sello centrado */}
           <motion.div
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
             style={{ marginTop: "-5vh" }}
