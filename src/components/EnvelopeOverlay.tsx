@@ -15,7 +15,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
     if (opened) return;
     setOpened(true);
     onOpen?.();
-    setTimeout(() => setDismissed(true), 1600);
+    setTimeout(() => setDismissed(true), 2200);
   };
 
   if (dismissed) return null;
@@ -47,7 +47,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
               clipPath: "polygon(0% 0%, 100% 0%, 50% 55%)",
             }}
             animate={opened ? { y: "-100vh" } : { y: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
           />
 
           {/* Bottom flap */}
@@ -57,7 +57,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
               clipPath: "polygon(0% 100%, 100% 100%, 50% 55%)",
             }}
             animate={opened ? { y: "100vh" } : { y: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
           />
 
           {/* Left flap */}
@@ -67,7 +67,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
               clipPath: "polygon(0% 0%, 0% 100%, 50% 55%)",
             }}
             animate={opened ? { x: "-100vw" } : { x: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
           />
 
           {/* Right flap */}
@@ -77,7 +77,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
               clipPath: "polygon(100% 0%, 100% 100%, 50% 55%)",
             }}
             animate={opened ? { x: "100vw" } : { x: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
           />
 
           {/* Seam lines (SVG overlay) */}
@@ -106,7 +106,7 @@ const EnvelopeOverlay = ({ onOpen }: EnvelopeOverlayProps) => {
           {/* Sello centrado */}
           <motion.div
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
-            style={{ marginTop: "-5vh" }}
+            style={{ marginTop: "5vh" }}
           >
             <motion.div
               className="pointer-events-auto"
