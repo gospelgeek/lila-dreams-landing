@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import textura from "@/assets/textura-sobre.jpg";
 
 const EnvelopeOverlay = () => {
   const [opened, setOpened] = useState(false);
@@ -17,7 +18,7 @@ const EnvelopeOverlay = () => {
     <AnimatePresence>
       {!dismissed && (
         <motion.div
-          className="fixed top-0 left-0 w-full h-full z-[9999] cursor-pointer select-none"
+          className="fixed top-0 left-0 z-[9999] cursor-pointer select-none"
           style={{ width: "100vw", height: "100vh" }}
           initial={{ opacity: 1 }}
           animate={{ opacity: opened ? 0 : 1 }}
@@ -28,47 +29,63 @@ const EnvelopeOverlay = () => {
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            className="absolute inset-0"
-            style={{ width: "100vw", height: "100vh" }}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Envelope body background */}
-            <rect x="0" y="0" width="100" height="100" fill="hsl(210,60%,92%)" />
+            <defs>
+              <pattern id="textura" patternUnits="userSpaceOnUse" width="100" height="100">
+                <image href={textura} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+              {/* Darker overlay pattern for flaps */}
+              <pattern id="textura-dark" patternUnits="userSpaceOnUse" width="100" height="100">
+                <image href={textura} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" />
+                <rect x="0" y="0" width="100" height="100" fill="rgba(0,0,30,0.22)" />
+              </pattern>
+            </defs>
 
-            {/* Bottom V flap */}
+            {/* Envelope body — full background */}
+            <rect x="0" y="0" width="100" height="100" fill="url(#textura)" />
+
+            {/* Bottom flap: triangle pointing UP from bottom edge, apex at center-bottom-fold */}
             <polygon
-              points="0,100 50,58 100,100"
-              fill="hsl(215,55%,86%)"
-              stroke="hsl(220,35%,72%)"
-              strokeWidth="0.3"
+              points="0,100 100,100 50,55"
+              fill="url(#textura-dark)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="0.25"
             />
 
-            {/* Left side triangle */}
+            {/* Left flap: triangle from top-left to bottom-left, apex at center fold */}
             <polygon
-              points="0,0 0,100 38,52"
-              fill="hsl(215,50%,89%)"
-              stroke="hsl(220,35%,72%)"
-              strokeWidth="0.3"
+              points="0,0 0,100 50,55"
+              fill="url(#textura-dark)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="0.25"
             />
 
-            {/* Right side triangle */}
+            {/* Right flap: triangle from top-right to bottom-right, apex at center fold */}
             <polygon
-              points="100,0 100,100 62,52"
-              fill="hsl(215,50%,89%)"
-              stroke="hsl(220,35%,72%)"
-              strokeWidth="0.3"
+              points="100,0 100,100 50,55"
+              fill="url(#textura-dark)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="0.25"
             />
 
-            {/* Top flap — animates open */}
+            {/* Top flap — animates open. Apex at center top fold */}
             <motion.polygon
-              points="0,0 100,0 50,48"
-              fill="hsl(215,55%,86%)"
-              stroke="hsl(220,35%,72%)"
-              strokeWidth="0.3"
+              points="0,0 100,0 50,45"
+              fill="url(#textura-dark)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="0.25"
               style={{ transformOrigin: "50px 0px" }}
-              animate={opened ? { rotateX: -160 } : { rotateX: 0 }}
+              animate={opened ? { rotateX: -170 } : { rotateX: 0 }}
               transition={{ duration: 0.7, ease: "easeInOut" }}
             />
+
+            {/* Center seam lines where flaps meet */}
+            <line x1="0" y1="0" x2="50" y2="45" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="100" y1="0" x2="50" y2="45" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="0" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="100" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
           </svg>
 
           {/* Text overlay — centered on screen */}
@@ -78,8 +95,8 @@ const EnvelopeOverlay = () => {
             transition={{ duration: 0.4 }}
           >
             <h1
-              className="font-script text-4xl md:text-6xl lg:text-7xl text-center px-8 drop-shadow"
-              style={{ color: "hsl(225,60%,18%)" }}
+              className="font-script text-4xl md:text-6xl lg:text-7xl text-center px-8 drop-shadow-lg"
+              style={{ color: "hsl(220,80%,92%)", textShadow: "0 2px 16px rgba(0,0,60,0.5)" }}
             >
               Invitación a mis XV años
             </h1>
@@ -110,15 +127,9 @@ const EnvelopeOverlay = () => {
               {/* Instruction */}
               <motion.p
                 className="font-elegant italic text-base md:text-xl tracking-wide text-center"
-                style={{ color: "hsl(225,60%,18%)" }}
-                animate={{
-                  opacity: [0.5, 1, 0.5],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                style={{ color: "hsl(220,80%,92%)", textShadow: "0 1px 8px rgba(0,0,60,0.6)" }}
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               >
                 Toca el sello para ver la tarjeta
               </motion.p>
@@ -131,3 +142,4 @@ const EnvelopeOverlay = () => {
 };
 
 export default EnvelopeOverlay;
+
