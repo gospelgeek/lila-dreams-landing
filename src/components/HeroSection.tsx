@@ -1,9 +1,63 @@
 import { Heart } from "lucide-react";
+import { useEffect, useRef } from "react";
 import melanyPhoto from "@/assets/melany-rostro.png";
+
+// Particle types: flower emojis + stars
+const PARTICLES = ["🌸", "✦", "⋆", "🌺", "✿", "★", "✦", "·"];
+
+const FallingParticles = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const particles: HTMLSpanElement[] = [];
+
+    const createParticle = () => {
+      const span = document.createElement("span");
+      const symbol = PARTICLES[Math.floor(Math.random() * PARTICLES.length)];
+      span.textContent = symbol;
+      const size = Math.random() * 14 + 8; // 8–22px
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 6; // 6–14s
+      const delay = Math.random() * 6;
+      const opacity = Math.random() * 0.45 + 0.15;
+      const drift = (Math.random() - 0.5) * 60;
+
+      span.style.cssText = `
+        position:absolute;
+        top:-30px;
+        left:${left}%;
+        font-size:${size}px;
+        opacity:${opacity};
+        color: hsl(200,100%,85%);
+        pointer-events:none;
+        animation: fall ${duration}s ${delay}s linear infinite;
+        --drift: ${drift}px;
+        user-select:none;
+      `;
+      container.appendChild(span);
+      particles.push(span);
+    };
+
+    for (let i = 0; i < 28; i++) createParticle();
+
+    return () => particles.forEach((p) => p.remove());
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+    />
+  );
+};
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{background: "linear-gradient(135deg, hsl(200,95%,40%) 0%, hsl(220,85%,33%) 30%, hsl(240,75%,28%) 65%, hsl(250,70%,22%) 100%)"}}>
+      <FallingParticles />
       {/* Radial glow overlay */}
       <div className="absolute inset-0 pointer-events-none" style={{background: "radial-gradient(ellipse 70% 60% at 50% 35%, hsla(200,100%,70%,0.25) 0%, transparent 70%)"}} />
       {/* Bottom glow */}
