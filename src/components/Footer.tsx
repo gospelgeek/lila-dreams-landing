@@ -58,7 +58,7 @@ const Footer = () => {
         <div className="flex items-center justify-center gap-2 text-muted-foreground text-xs">
           <span>Hecho con</span>
           <Heart className="w-3 h-3 text-quince-rose" fill="currentColor" />
-          <span>para Melany</span>
+          <span>para Melany Vanessa</span>
         </div>
       </div>
     </footer>
