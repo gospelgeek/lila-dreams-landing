@@ -90,21 +90,22 @@ const EnvelopeOverlay = () => {
           </svg>
 
           {/* Text overlay — centered on screen */}
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-10 pointer-events-none"
+          {/* Título arriba */}
+          <motion.h1
+            className="absolute top-[12%] left-0 right-0 font-script text-4xl md:text-6xl lg:text-7xl text-center px-8 drop-shadow-lg pointer-events-none"
+            style={{ color: "hsl(220,80%,92%)", textShadow: "0 2px 16px rgba(0,0,60,0.5)" }}
             animate={{ opacity: opened ? 0 : 1, y: opened ? -20 : 0 }}
             transition={{ duration: 0.4 }}
           >
-            <h1
-              className="font-script text-4xl md:text-6xl lg:text-7xl text-center px-8 drop-shadow-lg"
-              style={{ color: "hsl(220,80%,92%)", textShadow: "0 2px 16px rgba(0,0,60,0.5)" }}
-            >
-              Invitación a mis XV años
-            </h1>
+            Invitación a mis XV años
+          </motion.h1>
 
-            {/* Wax seal */}
+          {/* Sello centrado */}
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
             <motion.div
-              className="flex flex-col items-center gap-4"
+              className="pointer-events-auto"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               animate={opened ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
@@ -115,18 +116,18 @@ const EnvelopeOverlay = () => {
                 alt="Sello V"
                 className="w-24 h-24 md:w-32 md:h-32 drop-shadow-2xl"
               />
-
-              {/* Instruction */}
-              <motion.p
-                className="font-elegant italic text-base md:text-xl tracking-wide text-center"
-                style={{ color: "hsl(220,80%,92%)", textShadow: "0 1px 8px rgba(0,0,60,0.6)" }}
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                Toca el sello para ver la tarjeta
-              </motion.p>
             </motion.div>
           </motion.div>
+
+          {/* Instrucción abajo */}
+          <motion.p
+            className="absolute bottom-[8%] left-0 right-0 font-elegant italic text-base md:text-xl tracking-wide text-center pointer-events-none"
+            style={{ color: "hsl(220,80%,92%)", textShadow: "0 1px 8px rgba(0,0,60,0.6)" }}
+            animate={{ opacity: opened ? 0 : [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: opened ? 0 : Infinity, ease: "easeInOut" }}
+          >
+            Toca el sello para ver la tarjeta
+          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>
