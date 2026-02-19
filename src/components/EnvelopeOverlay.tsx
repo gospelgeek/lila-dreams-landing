@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import textura from "@/assets/textura-sobre.jpg";
+import selloImg from "@/assets/sello-v.png";
 
 const EnvelopeOverlay = () => {
   const [opened, setOpened] = useState(false);
@@ -109,20 +110,11 @@ const EnvelopeOverlay = () => {
               animate={opened ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
               transition={{ duration: 0.3 }}
             >
-              <div
-                className="w-20 h-20 md:w-28 md:h-28 rounded-full flex items-center justify-center shadow-xl border-4"
-                style={{
-                  background: "linear-gradient(135deg, hsl(340,70%,45%), hsl(340,60%,35%))",
-                  borderColor: "hsl(340,50%,60%)",
-                }}
-              >
-                <span
-                  className="font-script text-4xl md:text-5xl"
-                  style={{ color: "hsl(40,80%,85%)" }}
-                >
-                  V
-                </span>
-              </div>
+              <img
+                src={selloImg}
+                alt="Sello V"
+                className="w-24 h-24 md:w-32 md:h-32 drop-shadow-2xl"
+              />
 
               {/* Instruction */}
               <motion.p
