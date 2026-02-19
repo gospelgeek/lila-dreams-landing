@@ -8,7 +8,7 @@ const Footer = () => {
           ¡Te esperamos!
         </h2>
 
-        <div className="flex flex-col md:flex-row justify-center gap-6 md:gap-12 mb-10">
+        <div className="flex flex-col md:flex-row justify-center gap-6 md:gap-12 mb-8">
           <div className="flex flex-col items-center gap-1 text-muted-foreground">
             <MapPin className="w-5 h-5 text-quince-rose" />
             <span className="font-body text-sm font-medium text-foreground">
@@ -22,6 +22,22 @@ const Footer = () => {
             <Clock className="w-5 h-5 text-quince-rose" />
             <span className="font-body text-sm font-medium text-foreground">Sábado 21 de Marzo, 2026</span>
             <span className="font-body text-xs text-muted-foreground">7:30 P.M.</span>
+          </div>
+        </div>
+
+        {/* Dress code & details */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto">
+          <div className="flex flex-col items-center gap-2 rounded-xl px-4 py-4 border border-border/50 backdrop-blur-sm" style={{background: "hsla(215,60%,75%,0.18)"}}>
+            <span className="text-2xl">💌</span>
+            <span className="font-elegant text-sm font-semibold text-foreground tracking-wide">Lluvia de sobres</span>
+          </div>
+          <div className="flex flex-col items-center gap-2 rounded-xl px-4 py-4 border border-border/50 backdrop-blur-sm" style={{background: "hsla(215,60%,75%,0.18)"}}>
+            <span className="text-2xl">🎩</span>
+            <span className="font-elegant text-sm font-semibold text-foreground tracking-wide">Traje formal</span>
+          </div>
+          <div className="flex flex-col items-center gap-2 rounded-xl px-4 py-4 border border-border/50 backdrop-blur-sm" style={{background: "hsla(215,60%,75%,0.18)"}}>
+            <span className="text-2xl">🎨</span>
+            <span className="font-elegant text-xs font-semibold text-foreground tracking-wide text-center leading-relaxed">Agradecemos evitar el color azul y sus variaciones</span>
           </div>
         </div>
 

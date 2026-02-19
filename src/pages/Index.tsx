@@ -6,11 +6,14 @@ import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import FloatingFlowers from "@/components/FloatingFlowers";
 import FloatingRSVPButton from "@/components/FloatingRSVPButton";
+import AudioPlayer from "@/components/AudioPlayer";
+
 const Index = () => {
   return (
     <main className="min-h-screen relative">
       <FloatingFlowers />
       <FloatingRSVPButton />
+      <AudioPlayer />
       <HeroSection />
       <ScrollReveal>
         <ParentsWords />
