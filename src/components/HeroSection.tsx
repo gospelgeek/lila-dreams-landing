@@ -1,6 +1,5 @@
 import { Heart } from "lucide-react";
-import { useEffect, useRef } from "react";
-import melanyPhoto from "@/assets/melany-rostro.png";
+import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
 
 // Particle types: flower emojis + stars
 const PARTICLES = ["🌸", "✦", "⋆", "🌺", "✿", "★", "✦", "·"];
@@ -54,7 +53,19 @@ const FallingParticles = () => {
   );
 };
 
-const HeroSection = () => {
+export interface HeroSectionHandle {
+  playVideo: () => void;
+}
+
+const HeroSection = forwardRef<HeroSectionHandle>((_, ref) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useImperativeHandle(ref, () => ({
+    playVideo: () => {
+      videoRef.current?.play().catch(() => {});
+    },
+  }));
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{background: "linear-gradient(135deg, hsl(200,95%,40%) 0%, hsl(220,85%,33%) 30%, hsl(240,75%,28%) 65%, hsl(250,70%,22%) 100%)"}}>
       <FallingParticles />
@@ -73,12 +84,15 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-4 py-20 flex flex-col items-center text-center relative z-10">
-        {/* Photo placeholder */}
+        {/* Video */}
         <div className="relative mb-8">
           <div className="w-56 h-56 md:w-72 md:h-72 rounded-full border-4 border-quince-gold/40 overflow-hidden shadow-2xl">
-            <img
-              src={melanyPhoto}
-              alt="Foto de la quinceañera"
+            <video
+              ref={videoRef}
+              src="/saludo.mp4"
+              muted
+              loop
+              playsInline
               className="w-full h-full object-cover"
             />
           </div>
@@ -122,6 +136,6 @@ const HeroSection = () => {
       </div>
     </section>
   );
-};
+});
 
 export default HeroSection;

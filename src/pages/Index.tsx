@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import HeroSection from "@/components/HeroSection";
+import HeroSection, { type HeroSectionHandle } from "@/components/HeroSection";
 import EnvelopeOverlay from "@/components/EnvelopeOverlay";
 import ParentsWords from "@/components/ParentsWords";
 import Countdown from "@/components/Countdown";
@@ -12,14 +12,20 @@ import AudioPlayer, { type AudioPlayerHandle } from "@/components/AudioPlayer";
 
 const Index = () => {
   const audioRef = useRef<AudioPlayerHandle>(null);
+  const heroRef = useRef<HeroSectionHandle>(null);
+
+  const handleEnvelopeOpen = () => {
+    audioRef.current?.start();
+    heroRef.current?.playVideo();
+  };
 
   return (
     <main className="min-h-screen relative">
-      <EnvelopeOverlay onOpen={() => audioRef.current?.start()} />
+      <EnvelopeOverlay onOpen={handleEnvelopeOpen} />
       <FloatingFlowers />
       <FloatingRSVPButton />
       <AudioPlayer ref={audioRef} />
-      <HeroSection />
+      <HeroSection ref={heroRef} />
       <ScrollReveal>
         <ParentsWords />
       </ScrollReveal>
