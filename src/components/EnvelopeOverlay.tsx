@@ -73,7 +73,7 @@ const EnvelopeOverlay = () => {
 
             {/* Top flap — animates open. Apex at center top fold */}
             <motion.polygon
-              points="0,0 100,0 50,45"
+              points="0,0 100,0 50,55"
               fill="url(#textura-dark)"
               stroke="rgba(255,255,255,0.18)"
               strokeWidth="0.25"
@@ -83,8 +83,8 @@ const EnvelopeOverlay = () => {
             />
 
             {/* Center seam lines where flaps meet */}
-            <line x1="0" y1="0" x2="50" y2="45" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
-            <line x1="100" y1="0" x2="50" y2="45" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="0" y1="0" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="100" y1="0" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
             <line x1="0" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
             <line x1="100" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
           </svg>
