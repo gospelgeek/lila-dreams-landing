@@ -3,13 +3,19 @@ import melanyPhoto from "@/assets/melany-rostro.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-quince-sky via-quince-indigo to-primary">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{background: "linear-gradient(135deg, hsl(200,95%,40%) 0%, hsl(220,85%,33%) 30%, hsl(240,75%,28%) 65%, hsl(250,70%,22%) 100%)"}}>
+      {/* Radial glow overlay */}
+      <div className="absolute inset-0 pointer-events-none" style={{background: "radial-gradient(ellipse 70% 60% at 50% 35%, hsla(200,100%,70%,0.25) 0%, transparent 70%)"}} />
+      {/* Bottom glow */}
+      <div className="absolute inset-0 pointer-events-none" style={{background: "radial-gradient(ellipse 80% 40% at 50% 100%, hsla(230,80%,55%,0.3) 0%, transparent 65%)"}} />
       {/* Decorative floating elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-3 h-3 rounded-full bg-quince-gold opacity-60 animate-pulse" />
-        <div className="absolute top-40 right-20 w-2 h-2 rounded-full bg-quince-rose opacity-40 animate-pulse delay-700" />
-        <div className="absolute bottom-32 left-1/4 w-4 h-4 rounded-full bg-quince-gold opacity-30 animate-pulse delay-1000" />
-        <div className="absolute top-1/3 right-1/3 w-2 h-2 rounded-full bg-quince-rose opacity-50 animate-pulse delay-500" />
+        <div className="absolute top-20 left-10 w-3 h-3 rounded-full bg-quince-gold opacity-70 animate-pulse" />
+        <div className="absolute top-40 right-20 w-2 h-2 rounded-full bg-quince-rose opacity-50 animate-pulse delay-700" />
+        <div className="absolute bottom-32 left-1/4 w-4 h-4 rounded-full bg-quince-gold opacity-40 animate-pulse delay-1000" />
+        <div className="absolute top-1/3 right-1/3 w-2 h-2 rounded-full bg-quince-rose opacity-60 animate-pulse delay-500" />
+        <div className="absolute top-1/2 left-16 w-2 h-2 rounded-full opacity-50 animate-pulse delay-300" style={{background: "hsl(200,95%,80%)"}} />
+        <div className="absolute bottom-48 right-16 w-3 h-3 rounded-full opacity-40 animate-pulse delay-900" style={{background: "hsl(200,95%,75%)"}} />
       </div>
 
       <div className="container mx-auto px-4 py-20 flex flex-col items-center text-center relative z-10">
@@ -28,13 +34,13 @@ const HeroSection = () => {
         </div>
 
         {/* Name */}
-        <p className="text-muted-foreground font-elegant text-lg md:text-xl tracking-widest uppercase mb-2">
+        <p className="font-elegant text-lg md:text-xl tracking-widest uppercase mb-2" style={{color: "hsla(200,100%,85%,0.9)"}}>
           Mis XV Años
         </p>
-        <h1 className="font-script text-6xl md:text-8xl lg:text-9xl text-foreground leading-tight">
+        <h1 className="font-script text-6xl md:text-8xl lg:text-9xl leading-tight" style={{color: "hsl(0,0%,100%)", textShadow: "0 2px 20px hsla(200,100%,70%,0.5)"}}>
           Melany Vanessa
         </h1>
-        <p className="font-elegant text-base md:text-lg text-foreground/60 tracking-widest mb-4">
+        <p className="font-elegant text-base md:text-lg tracking-widest mb-4" style={{color: "hsla(200,80%,85%,0.75)"}}>
           Llanos Bocanegra
         </p>
 
@@ -46,10 +52,10 @@ const HeroSection = () => {
         </div>
 
         {/* Event details */}
-        <p className="font-elegant text-xl md:text-2xl text-foreground/80 italic mb-2">
+        <p className="font-elegant text-xl md:text-2xl italic mb-2" style={{color: "hsla(0,0%,100%,0.85)"}}>
           Sábado 21 de Marzo, 2026
         </p>
-        <p className="text-muted-foreground font-body text-sm md:text-base tracking-wide">
+        <p className="font-body text-sm md:text-base tracking-wide" style={{color: "hsla(200,80%,85%,0.7)"}}>
           Salón de Eventos Casa Dival · Barrio Colseguros
         </p>
       </div>

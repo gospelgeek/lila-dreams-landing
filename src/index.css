@@ -46,11 +46,14 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Custom quinceañera tokens */
-    --quince-sky: 205 90% 65%;
-    --quince-indigo: 230 70% 55%;
+    --quince-sky: 200 95% 55%;
+    --quince-indigo: 225 80% 48%;
+    --quince-deep: 240 75% 35%;
     --quince-rose: 340 65% 60%;
     --quince-gold: 40 70% 65%;
     --quince-cream: 40 30% 96%;
+    --quince-blue-soft: 215 70% 88%;
+    --quince-blue-mid: 218 65% 75%;
   }
 
   .dark {
