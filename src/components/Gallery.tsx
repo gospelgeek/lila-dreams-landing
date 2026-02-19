@@ -4,11 +4,19 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
+import gallery4 from "@/assets/gallery-4.jpg";
+import gallery5 from "@/assets/gallery-5.jpg";
+import gallery6 from "@/assets/gallery-6.jpg";
+import gallery7 from "@/assets/gallery-7.jpg";
 
 const photos = [
-  { id: 1, src: gallery1, alt: "Melany de pequeña" },
-  { id: 2, src: gallery2, alt: "Melany" },
-  { id: 3, src: gallery3, alt: "Melany noche de estrellas" },
+  { id: 1, src: gallery1, alt: "Melany bebé" },
+  { id: 2, src: gallery2, alt: "Melany sonriendo de bebé" },
+  { id: 3, src: gallery3, alt: "Melany de niña" },
+  { id: 4, src: gallery4, alt: "Melany pequeña sonriendo" },
+  { id: 5, src: gallery5, alt: "Melany con sombrero" },
+  { id: 6, src: gallery6, alt: "Melany elegante" },
+  { id: 7, src: gallery7, alt: "Melany noche de estrellas" },
 ];
 
 const Gallery = () => {
@@ -41,7 +49,7 @@ const Gallery = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 max-w-5xl mx-auto">
           {photos.map((photo, index) => (
             <div
               key={photo.id}
