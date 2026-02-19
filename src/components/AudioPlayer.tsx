@@ -37,9 +37,9 @@ const AudioPlayer = forwardRef<AudioPlayerHandle>((_, ref) => {
       <audio
         ref={audioRef}
         src="/musica.mp3"
-        loop
         preload="auto"
         playsInline
+        onEnded={() => setPlaying(false)}
       />
       <motion.button
         onClick={togglePlay}
