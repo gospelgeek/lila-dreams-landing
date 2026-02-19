@@ -10,27 +10,28 @@ const AudioPlayer = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const tryPlay = () => {
-      audio.play().then(() => setPlaying(true)).catch(() => {});
-    };
-
-    tryPlay();
-    const handler = () => {
-      if (!playing) tryPlay();
-    };
-    document.addEventListener("click", handler, { once: true });
-    document.addEventListener("touchstart", handler, { once: true });
-
-    return () => {
-      document.removeEventListener("click", handler);
-      document.removeEventListener("touchstart", handler);
-    };
+    // Start muted (browsers allow muted autoplay)
+    audio.muted = true;
+    audio.play().then(() => {
+      // Once playing muted, unmute immediately
+      audio.muted = false;
+      setPlaying(true);
+    }).catch(() => {
+      // Fallback: wait for first user interaction
+      const handler = () => {
+        audio.muted = false;
+        audio.play().then(() => setPlaying(true)).catch(() => {});
+      };
+      document.addEventListener("click", handler, { once: true });
+      document.addEventListener("touchstart", handler, { once: true });
+    });
   }, []);
 
   const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
+      audio.muted = false;
       audio.play().then(() => setPlaying(true)).catch(() => {});
     } else {
       audio.pause();
