@@ -10,99 +10,112 @@ const EnvelopeOverlay = () => {
   const handleOpen = () => {
     if (opened) return;
     setOpened(true);
-    setTimeout(() => setDismissed(true), 1400);
+    setTimeout(() => setDismissed(true), 1600);
   };
 
   if (dismissed) return null;
+
+  const flapStyle: React.CSSProperties = {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    backgroundImage: `linear-gradient(rgba(0,0,30,0.22), rgba(0,0,30,0.22)), url(${textura})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+
+  const baseStyle: React.CSSProperties = {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    backgroundImage: `url(${textura})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+
+  const seamColor = "rgba(255,255,255,0.18)";
 
   return (
     <AnimatePresence>
       {!dismissed && (
         <motion.div
-          className="fixed top-0 left-0 z-[9999] cursor-pointer select-none"
+          className="fixed top-0 left-0 z-[9999] cursor-pointer select-none overflow-hidden"
           style={{ width: "100vw", height: "100vh" }}
-          initial={{ opacity: 1 }}
-          animate={{ opacity: opened ? 0 : 1 }}
-          transition={{ duration: 0.7, delay: opened ? 0.7 : 0 }}
           onClick={handleOpen}
         >
-          {/* Envelope SVG fills entire screen */}
+          {/* Base envelope background */}
+          <div style={baseStyle} />
+
+          {/* Top flap */}
+          <motion.div
+            style={{
+              ...flapStyle,
+              clipPath: "polygon(0% 0%, 100% 0%, 50% 55%)",
+              borderBottom: `1px solid ${seamColor}`,
+            }}
+            animate={opened ? { y: "-100vh" } : { y: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          />
+
+          {/* Bottom flap */}
+          <motion.div
+            style={{
+              ...flapStyle,
+              clipPath: "polygon(0% 100%, 100% 100%, 50% 55%)",
+            }}
+            animate={opened ? { y: "100vh" } : { y: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          />
+
+          {/* Left flap */}
+          <motion.div
+            style={{
+              ...flapStyle,
+              clipPath: "polygon(0% 0%, 0% 100%, 50% 55%)",
+            }}
+            animate={opened ? { x: "-100vw" } : { x: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          />
+
+          {/* Right flap */}
+          <motion.div
+            style={{
+              ...flapStyle,
+              clipPath: "polygon(100% 0%, 100% 100%, 50% 55%)",
+            }}
+            animate={opened ? { x: "100vw" } : { x: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+          />
+
+          {/* Seam lines (SVG overlay) */}
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
-            xmlns="http://www.w3.org/2000/svg"
+            className="absolute inset-0 w-full h-full pointer-events-none"
+            style={{ opacity: opened ? 0 : 1, transition: "opacity 0.4s" }}
           >
-            <defs>
-              <pattern id="textura" patternUnits="userSpaceOnUse" width="100" height="100">
-                <image href={textura} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" />
-              </pattern>
-              {/* Darker overlay pattern for flaps */}
-              <pattern id="textura-dark" patternUnits="userSpaceOnUse" width="100" height="100">
-                <image href={textura} x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" />
-                <rect x="0" y="0" width="100" height="100" fill="rgba(0,0,30,0.22)" />
-              </pattern>
-            </defs>
-
-            {/* Envelope body — full background */}
-            <rect x="0" y="0" width="100" height="100" fill="url(#textura)" />
-
-            {/* Bottom flap: triangle pointing UP from bottom edge, apex at center-bottom-fold */}
-            <polygon
-              points="0,100 100,100 50,55"
-              fill="url(#textura-dark)"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth="0.25"
-            />
-
-            {/* Left flap: triangle from top-left to bottom-left, apex at center fold */}
-            <polygon
-              points="0,0 0,100 50,55"
-              fill="url(#textura-dark)"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth="0.25"
-            />
-
-            {/* Right flap: triangle from top-right to bottom-right, apex at center fold */}
-            <polygon
-              points="100,0 100,100 50,55"
-              fill="url(#textura-dark)"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth="0.25"
-            />
-
-            {/* Top flap — animates open. Apex at center top fold */}
-            <motion.polygon
-              points="0,0 100,0 50,55"
-              fill="url(#textura-dark)"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth="0.25"
-              style={{ transformOrigin: "50px 0px" }}
-              animate={opened ? { rotateX: -170 } : { rotateX: 0 }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
-            />
-
-            {/* Center seam lines where flaps meet */}
-            <line x1="0" y1="0" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
-            <line x1="100" y1="0" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
-            <line x1="0" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
-            <line x1="100" y1="100" x2="50" y2="55" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+            <line x1="0" y1="0" x2="50" y2="55" stroke={seamColor} strokeWidth="0.3" />
+            <line x1="100" y1="0" x2="50" y2="55" stroke={seamColor} strokeWidth="0.3" />
+            <line x1="0" y1="100" x2="50" y2="55" stroke={seamColor} strokeWidth="0.3" />
+            <line x1="100" y1="100" x2="50" y2="55" stroke={seamColor} strokeWidth="0.3" />
           </svg>
 
-          {/* Text overlay — centered on screen */}
           {/* Título arriba */}
           <motion.h1
             className="absolute top-[12%] left-0 right-0 font-script text-4xl md:text-6xl lg:text-7xl text-center px-8 drop-shadow-lg pointer-events-none"
             style={{ color: "hsl(220,80%,92%)", textShadow: "0 2px 16px rgba(0,0,60,0.5)" }}
-            animate={{ opacity: opened ? 0 : 1, y: opened ? -20 : 0 }}
+            animate={{ opacity: opened ? 0 : 1, y: opened ? -40 : 0 }}
             transition={{ duration: 0.4 }}
           >
             Invitación a mis 15 años
           </motion.h1>
 
-          {/* Sello centrado */}
+          {/* Sello centrado — subido un poco */}
           <motion.div
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            style={{ marginTop: "-5vh" }}
           >
             <motion.div
               className="pointer-events-auto"
@@ -135,4 +148,3 @@ const EnvelopeOverlay = () => {
 };
 
 export default EnvelopeOverlay;
-
