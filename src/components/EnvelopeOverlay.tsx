@@ -18,7 +18,7 @@ const EnvelopeOverlay = () => {
     <AnimatePresence>
       {!dismissed && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center cursor-pointer select-none"
+          className="fixed top-0 left-0 w-screen h-screen z-[9999] flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden"
           style={{
             background:
               "linear-gradient(160deg, hsl(200,95%,40%) 0%, hsl(220,85%,33%) 35%, hsl(240,75%,28%) 70%, hsl(250,70%,22%) 100%)",
@@ -114,7 +114,7 @@ const EnvelopeOverlay = () => {
                   }}
                 >
                   <span className="font-script text-2xl md:text-3xl" style={{ color: "hsl(40,80%,85%)" }}>
-                    M
+                    V
                   </span>
                 </div>
               </motion.div>
