@@ -1,5 +1,4 @@
 import HeroSection from "@/components/HeroSection";
-import EnvelopeIntro from "@/components/EnvelopeIntro";
 import ParentsWords from "@/components/ParentsWords";
 import Countdown from "@/components/Countdown";
 import Gallery from "@/components/Gallery";
@@ -12,7 +11,6 @@ import AudioPlayer from "@/components/AudioPlayer";
 const Index = () => {
   return (
     <main className="min-h-screen relative">
-      <EnvelopeIntro />
       <FloatingFlowers />
       <FloatingRSVPButton />
       <AudioPlayer />
