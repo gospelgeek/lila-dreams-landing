@@ -1,26 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Play, Pause } from "lucide-react";
 import { motion } from "framer-motion";
 
 const AudioPlayer = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [muted, setMuted] = useState(false);
-  const [started, setStarted] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
     const tryPlay = () => {
-      audio.play().then(() => setStarted(true)).catch(() => {});
+      audio.play().then(() => setPlaying(true)).catch(() => {});
     };
 
-    // Try autoplay, fallback to first interaction
     tryPlay();
     const handler = () => {
-      if (!started) {
-        tryPlay();
-      }
+      if (!playing) tryPlay();
     };
     document.addEventListener("click", handler, { once: true });
     document.addEventListener("touchstart", handler, { once: true });
@@ -29,23 +25,24 @@ const AudioPlayer = () => {
       document.removeEventListener("click", handler);
       document.removeEventListener("touchstart", handler);
     };
-  }, [started]);
+  }, []);
 
-  const toggleMute = () => {
+  const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (!started) {
-      audio.play().then(() => setStarted(true)).catch(() => {});
+    if (audio.paused) {
+      audio.play().then(() => setPlaying(true)).catch(() => {});
+    } else {
+      audio.pause();
+      setPlaying(false);
     }
-    audio.muted = !muted;
-    setMuted(!muted);
   };
 
   return (
     <>
       <audio ref={audioRef} src="/musica.mp3" loop preload="auto" />
       <motion.button
-        onClick={toggleMute}
+        onClick={togglePlay}
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2.5, type: "spring", stiffness: 200 }}
@@ -53,13 +50,13 @@ const AudioPlayer = () => {
         style={{ background: "hsla(220,60%,30%,0.55)" }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        aria-label={muted ? "Activar música" : "Silenciar música"}
-        title={muted ? "Activar música" : "Silenciar música"}
+        aria-label={playing ? "Pausar música" : "Reproducir música"}
+        title={playing ? "Pausar música" : "Reproducir música"}
       >
-        {muted ? (
-          <VolumeX className="w-4 h-4 text-white/80" />
+        {playing ? (
+          <Pause className="w-4 h-4 text-white/80" />
         ) : (
-          <Volume2 className="w-4 h-4 text-white/80" />
+          <Play className="w-4 h-4 text-white/80" />
         )}
       </motion.button>
     </>
